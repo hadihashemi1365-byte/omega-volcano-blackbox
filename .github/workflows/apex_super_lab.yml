@@ -1,0 +1,59 @@
+name: OMEGA APEX Super-Lab v1.2
+
+on:
+  workflow_dispatch:
+    inputs:
+      start_date:
+        description: "Start date (YYYY-MM-DD UTC)"
+        required: true
+        default: "2021-01-01"
+      end_date:
+        description: "End date (YYYY-MM-DD UTC — keep 2026 separate!)"
+        required: true
+        default: "2025-12-31"
+      max_symbols:
+        description: "Number of verified Nobitex alts (up to 60)"
+        required: true
+        default: "60"
+
+permissions:
+  contents: read
+
+jobs:
+  run-apex-lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install NumPy
+        run: python3 -m pip install --upgrade pip numpy
+
+      - name: Run 8 Adversarial Self-Tests
+        run: python3 OMEGA_APEX_SUPER_LAB_v1_2.py --mode test
+
+      - name: Run Full Historical Lab + Black-Box Calibration
+        run: |
+          python3 OMEGA_APEX_SUPER_LAB_v1_2.py \
+            --mode live \
+            --start "${{ github.event.inputs.start_date }}" \
+            --end "${{ github.event.inputs.end_date }}" \
+            --max-symbols "${{ github.event.inputs.max_symbols }}" \
+            --blackbox-dir ./data \
+            --out OMEGA_APEX_SUPER_LAB_v1_2_REPORT.json \
+            | tee OMEGA_APEX_SUPER_LAB_v1_2_SUMMARY.txt
+
+      - name: Upload Report Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: omega-apex-super-lab-report
+          path: |
+            OMEGA_APEX_SUPER_LAB_v1_2_REPORT.json
+            OMEGA_APEX_SUPER_LAB_v1_2_SUMMARY.txt
+          retention-days: 30
