@@ -1,0 +1,32 @@
+name: OMEGA APEX Micro Lab v1.1 (Isolated)
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  run-micro-v11:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python3 -m pip install --upgrade pip numpy
+      - run: python3 OMEGA_APEX_MICRO_v1_1.py --mode test
+      - run: |
+          python3 OMEGA_APEX_MICRO_v1_1.py \
+            --mode live \
+            --blackbox-dir ./data \
+            --out OMEGA_APEX_MICRO_v1_1_REPORT.json \
+            | tee OMEGA_APEX_MICRO_v1_1_SUMMARY.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: omega-apex-micro-v11-report
+          path: |
+            OMEGA_APEX_MICRO_v1_1_REPORT.json
+            OMEGA_APEX_MICRO_v1_1_SUMMARY.txt
+          retention-days: 30
