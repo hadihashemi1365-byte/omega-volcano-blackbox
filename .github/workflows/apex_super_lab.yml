@@ -1,4 +1,4 @@
-name: OMEGA APEX Super-Lab v1.2
+name: OMEGA APEX Super-Lab v2.1
 
 on:
   workflow_dispatch:
@@ -8,7 +8,7 @@ on:
         required: true
         default: "2021-01-01"
       end_date:
-        description: "End date (YYYY-MM-DD UTC — keep 2026 separate!)"
+        description: "End date (YYYY-MM-DD UTC)"
         required: true
         default: "2025-12-31"
       max_symbols:
@@ -20,7 +20,7 @@ permissions:
   contents: read
 
 jobs:
-  run-apex-lab:
+  run-apex-lab-v21:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -35,25 +35,25 @@ jobs:
       - name: Install NumPy
         run: python3 -m pip install --upgrade pip numpy
 
-      - name: Run 8 Adversarial Self-Tests
-        run: python3 OMEGA_APEX_SUPER_LAB_v1_2.py --mode test
+      - name: Run v2.1 Self-Tests
+        run: python3 OMEGA_APEX_SUPER_LAB_v2_1.py --mode test
 
-      - name: Run Full Historical Lab + Black-Box Calibration
+      - name: Run v2.1 Winning Lab + Live Nobitex Calibration
         run: |
-          python3 OMEGA_APEX_SUPER_LAB_v1_2.py \
+          python3 OMEGA_APEX_SUPER_LAB_v2_1.py \
             --mode live \
             --start "${{ github.event.inputs.start_date }}" \
             --end "${{ github.event.inputs.end_date }}" \
             --max-symbols "${{ github.event.inputs.max_symbols }}" \
             --blackbox-dir ./data \
-            --out OMEGA_APEX_SUPER_LAB_v1_2_REPORT.json \
-            | tee OMEGA_APEX_SUPER_LAB_v1_2_SUMMARY.txt
+            --out OMEGA_APEX_SUPER_LAB_v2_1_REPORT.json \
+            | tee OMEGA_APEX_SUPER_LAB_v2_1_SUMMARY.txt
 
-      - name: Upload Report Artifacts
+      - name: Upload v2.1 Report Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: omega-apex-super-lab-report
+          name: omega-apex-super-lab-v21-report
           path: |
-            OMEGA_APEX_SUPER_LAB_v1_2_REPORT.json
-            OMEGA_APEX_SUPER_LAB_v1_2_SUMMARY.txt
+            OMEGA_APEX_SUPER_LAB_v2_1_REPORT.json
+            OMEGA_APEX_SUPER_LAB_v2_1_SUMMARY.txt
           retention-days: 30
