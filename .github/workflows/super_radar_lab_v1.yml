@@ -1,0 +1,57 @@
+name: OMEGA Super-Radar Lab v1.0 (Phase 0 <24h Backtest)
+
+on:
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "تعداد روزهای بک‌تست ساعتی (پیشنهاد: 365 یا 730)"
+        required: false
+        default: "365"
+        type: choice
+        options:
+          - "180"
+          - "365"
+          - "730"
+      symbols:
+        description: "تعداد نمادهای نقدشونده نوبیتکس (حداکثر 85)"
+        required: false
+        default: "80"
+        type: choice
+        options:
+          - "40"
+          - "60"
+          - "80"
+          - "85"
+
+jobs:
+  run-super-radar-lab:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install numpy
+        run: pip install numpy
+
+      - name: Run Offline Self-Tests (6/6)
+        run: python3 OMEGA_SUPER_RADAR_LAB_v1_0.py --mode test
+
+      - name: Run Phase 0 <24h Backtest
+        run: |
+          python3 OMEGA_SUPER_RADAR_LAB_v1_0.py \
+            --mode live \
+            --days "${{ github.event.inputs.days || '365' }}" \
+            --symbols "${{ github.event.inputs.symbols || '80' }}" \
+            --out super_radar_v1_out
+
+      - name: Upload Backtest Report Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: omega-super-radar-lab-v1-report
+          path: super_radar_v1_out/
+          retention-days: 30
