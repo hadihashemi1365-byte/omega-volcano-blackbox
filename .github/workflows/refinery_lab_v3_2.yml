@@ -1,0 +1,56 @@
+name: OMEGA Refinery Lab v3.2 (Multi-TF 15m/1H/4H/8H/12H/24H Brains)
+
+on:
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "تعداد روزهای بک‌تست ۱۵ دقیقه‌ای (پیشنهاد: 180)"
+        required: false
+        default: "180"
+        type: choice
+        options:
+          - "90"
+          - "180"
+          - "365"
+      symbols:
+        description: "تعداد نمادهای نقدشونده نوبیتکس (حداکثر 60)"
+        required: false
+        default: "50"
+        type: choice
+        options:
+          - "40"
+          - "50"
+          - "60"
+
+jobs:
+  run-refinery-lab-v32:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install numpy
+        run: pip install numpy
+
+      - name: Run Offline Self-Tests (Zero Warnings)
+        run: python3 -W error OMEGA_REFINERY_LAB_v3_2.py --mode test
+
+      - name: Run Multi-TF 15m Refinery Backtest
+        run: |
+          python3 OMEGA_REFINERY_LAB_v3_2.py \
+            --mode live \
+            --days "${{ github.event.inputs.days || '180' }}" \
+            --symbols "${{ github.event.inputs.symbols || '50' }}" \
+            --out refinery_v32_out
+
+      - name: Upload Refinery Lab v3.2 Report
+        uses: actions/upload-artifact@v4
+        with:
+          name: omega-refinery-lab-v32-report
+          path: refinery_v32_out/
+          retention-days: 30
