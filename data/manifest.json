@@ -1,6 +1,6 @@
 {
   "version": "v2.0",
-  "last_updated_utc": "2026-12-06T07:30:55Z",
+  "last_updated_utc": "2026-12-06T07:45:42Z",
   "total_days": 14,
   "dates": [
     "2026-11-23",
@@ -25,9 +25,9 @@
   "nobitex_matched": 50,
   "macro_onchain": {
     "fear_greed": 8,
-    "eth_gas_gwei": 0.09,
-    "btc_mempool_vmb": 33.18,
-    "btc_dom_pct": 52.8,
-    "mcap_chg24h": -4.5
+    "eth_gas_gwei": 0.12,
+    "btc_mempool_vmb": 32.1,
+    "btc_dom_pct": 52.85,
+    "mcap_chg24h": -4.11
   }
 }
