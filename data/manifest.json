@@ -1,6 +1,6 @@
 {
   "version": "v2.0",
-  "last_updated_utc": "2026-12-09T03:01:18Z",
+  "last_updated_utc": "2026-12-09T03:15:43Z",
   "total_days": 17,
   "dates": [
     "2026-11-23",
@@ -29,8 +29,8 @@
   "macro_onchain": {
     "fear_greed": 5,
     "eth_gas_gwei": 0.08,
-    "btc_mempool_vmb": 38.49,
-    "btc_dom_pct": 54.33,
-    "mcap_chg24h": -2.68
+    "btc_mempool_vmb": 38.01,
+    "btc_dom_pct": 54.3,
+    "mcap_chg24h": -2.74
   }
 }
