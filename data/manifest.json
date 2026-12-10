@@ -1,7 +1,7 @@
 {
   "version": "v2.0",
-  "last_updated_utc": "2026-12-09T23:45:48Z",
-  "total_days": 17,
+  "last_updated_utc": "2026-12-10T00:01:19Z",
+  "total_days": 18,
   "dates": [
     "2026-11-23",
     "2026-11-24",
@@ -19,7 +19,8 @@
     "2026-12-06",
     "2026-12-07",
     "2026-12-08",
-    "2026-12-09"
+    "2026-12-09",
+    "2026-12-10"
   ],
   "symbols_count": 66,
   "columns_count": 47,
@@ -28,9 +29,9 @@
   "nobitex_matched": 50,
   "macro_onchain": {
     "fear_greed": 5,
-    "eth_gas_gwei": 0.16,
-    "btc_mempool_vmb": 40.32,
-    "btc_dom_pct": 55.39,
-    "mcap_chg24h": 1.56
+    "eth_gas_gwei": 0.09,
+    "btc_mempool_vmb": 41.04,
+    "btc_dom_pct": 55.35,
+    "mcap_chg24h": 1.46
   }
 }
