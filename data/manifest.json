@@ -1,6 +1,6 @@
 {
   "version": "v2.0",
-  "last_updated_utc": "2026-12-15T07:31:08Z",
+  "last_updated_utc": "2026-12-15T07:45:46Z",
   "total_days": 23,
   "dates": [
     "2026-11-23",
@@ -31,12 +31,12 @@
   "columns_count": 47,
   "deriv_src": "OKX_V5",
   "deriv_matched": 53,
-  "nobitex_matched": 50,
+  "nobitex_matched": 0,
   "macro_onchain": {
     "fear_greed": 5,
     "eth_gas_gwei": 0.09,
-    "btc_mempool_vmb": 35.12,
-    "btc_dom_pct": 53.29,
-    "mcap_chg24h": -6.68
+    "btc_mempool_vmb": 33.69,
+    "btc_dom_pct": 53.33,
+    "mcap_chg24h": -6.54
   }
 }
