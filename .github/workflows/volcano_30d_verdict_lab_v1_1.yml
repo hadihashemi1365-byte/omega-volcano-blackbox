@@ -1,0 +1,30 @@
+name: OMEGA Volcano 30D Verdict Lab (v1.1)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verdict-lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run 30-Day Volcano Black-Box Verdict Lab (v1.1)
+        run: python3 Volcano_30D_Verdict_Lab_v1_1.py
+
+      - name: Upload 30-Day Verdict Report Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: volcano-30d-verdict-report
+          path: VOLCANO_30D_VERDICT_REPORT.txt
+          retention-days: 30
